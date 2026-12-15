@@ -25,6 +25,10 @@ Gestión de toda la autoescuela, profesores, alumnos y exámenes
         # 'security/ir.model.access.csv',
         'views/views.xml',
         'views/templates.xml',
+        'views/autoescuela_autoescuela_view.xml',
+        'views/autoescuela_profesor_view.xml',
+        'views/autoescuela_alumno_view.xml',
+        'views/autoescuela_examen_view.xml',
         'views/autoescuela_menus.xml',
     ],
     # only loaded in demonstration mode

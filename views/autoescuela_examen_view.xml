@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_autoescuela_examen_tree" model="ir.ui.view">
+            <field name="name">autoescuela.examen.tree</field>
+            <field name="model">autoescuela.examen</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="name"/>
+                    <field name="fecha"/>
+                    <field name="alumno_id"/>
+                    <field name="autoescuela_ids" widget="many2many_tags"/>
+                    <field name="carnet"/>
+                    <field name="clases"/>
+                    <field name="moneda_id" column_invisible="True"/>
+                    <field name="precio" widget="monetary" options="{'currency_field': 'moneda_id'}"/>
+                    <field name="aprobado"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_autoescuela_examen_form" model="ir.ui.view">
+            <field name="name">autoescuela.examen.form</field>
+            <field name="model">autoescuela.examen</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group string="Información general">
+                            <field name="name"/>
+                            <field name="fecha"/>
+                            <field name="alumno_id"/>
+                            <field name="autoescuela_ids" widget="many2many_tags"/>
+                            <field name="carnet"/>
+                            <field name="clases"/>
+                            <field name="moneda_id"/>
+                            <field name="precio" widget="monetary" options="{'currency_field': 'moneda_id'}"/>
+                            <field name="aprobado"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+    </data>
+</odoo>

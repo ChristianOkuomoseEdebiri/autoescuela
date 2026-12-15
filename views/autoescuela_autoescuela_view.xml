@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_autoescuela_autoescuela_tree" model="ir.ui.view">
+            <field name="name">autoescuela.autoescuela.tree</field>
+            <field name="model">autoescuela.autoescuela</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="name"/>
+                    <field name="domicilio"/>
+                    <field name="localidad"/>
+                    <field name="provincia"/>
+                    <field name="contacto"/>
+                    <field name="examen_ids" widget="many2many_tags"/>
+                    <field name="alumno_ids"/>
+                    <field name="profesor_ids"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_autoescuela_autoescuela_form" model="ir.ui.view">
+            <field name="name">autoescuela.autoescuela.form</field>
+            <field name="model">autoescuela.autoescuela</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group string="Información general">
+                            <field name="name"/>
+                            <field name="domicilio"/>
+                            <field name="localidad"/>
+                            <field name="provincia"/>
+                            <field name="contacto"/>
+                        </group>
+                        <notebook>
+                            <page string="Exámenes">
+                                <field name="examen_ids"/>
+                            </page>
+                            <page string="Alumnos matriculados">
+                                <field name="alumno_ids"/>
+                            </page>
+                            <page string="Profesores asignados">
+                                <field name="profesor_ids"/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+    </data>
+</odoo>
