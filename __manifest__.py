@@ -2,13 +2,13 @@
 {
     'name': "autoescuela",
 
-    'summary': "Short (1 phrase/line) summary of the module's purpose",
+    'summary': "Gestión de autescuelas",
 
     'description': """
-Long description of module's purpose
+Gestión de toda la autoescuela, profesores, alumnos y exámenes
     """,
 
-    'author': "My Company",
+    'author': "Ryad y Christian",
     'website': "https://www.yourcompany.com",
 
     # Categories can be used to filter modules in modules listing
@@ -25,6 +25,7 @@ Long description of module's purpose
         # 'security/ir.model.access.csv',
         'views/views.xml',
         'views/templates.xml',
+        'views/autoescuela_menus.xml',
     ],
     # only loaded in demonstration mode
     'demo': [
