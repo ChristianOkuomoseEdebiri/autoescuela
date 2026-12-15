@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Acciones de ventana para cada modelo -->
+        <record id="action_autoescuela_autoescuela" model="ir.actions.act_window">
+            <field name="name">Autoescuelas</field>
+            <field name="res_model">autoescuela.autoescuela</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <record id="action_autoescuela_profesor" model="ir.actions.act_window">
+            <field name="name">Profesores</field>
+            <field name="res_model">autoescuela.profesor</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <record id="action_autoescuela_alumno" model="ir.actions.act_window">
+            <field name="name">Alumnos</field>
+            <field name="res_model">autoescuela.alumno</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <record id="action_autoescuela_examen" model="ir.actions.act_window">
+            <field name="name">Exámenes por Alumno</field>
+            <field name="res_model">autoescuela.examen</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <!-- Menú raíz -->
+        <menuitem id="menu_autoescuela_root"
+                  name="Autoescuela"
+                  web_icon="autoescuela,static/description/icon.png"
+                  sequence="10"/>
+
+        <!-- Submenús -->
+        <menuitem id="menu_autoescuela_autoescuelas"
+                  name="Autoescuelas"
+                  parent="menu_autoescuela_root"
+                  action="action_autoescuela_autoescuela"
+                  sequence="10"/>
+
+        <menuitem id="menu_autoescuela_profesores"
+                  name="Profesores"
+                  parent="menu_autoescuela_root"
+                  action="action_autoescuela_profesor"
+                  sequence="20"/>
+
+        <menuitem id="menu_autoescuela_alumnos"
+                  name="Alumnos"
+                  parent="menu_autoescuela_root"
+                  action="action_autoescuela_alumno"
+                  sequence="30"/>
+
+        <menuitem id="menu_autoescuela_examenes"
+                  name="Exámenes por Alumno"
+                  parent="menu_autoescuela_root"
+                  action="action_autoescuela_examen"
+                  sequence="40"/>
+    </data>
+</odoo>
