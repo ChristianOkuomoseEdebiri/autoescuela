@@ -12,6 +12,9 @@
                     <field name="localidad"/>
                     <field name="provincia"/>
                     <field name="contacto"/>
+                    <field name="examen_ids" widget="many2many_tags"/>
+                    <field name="alumno_ids" widget="many2many_tags"/>
+                    <field name="profesor_ids" widget="many2many_tags"/>
                 </tree>
             </field>
         </record>
@@ -29,6 +32,7 @@
                     <field name="autoescuela_id"/>
                     <field name="incorporacion"/>
                     <field name="antiguedad"/>
+                    <field name="alumno_ids" widget="many2many_tags"/>
                 </tree>
             </field>
         </record>
@@ -44,6 +48,7 @@
                     <field name="autoescuela_id"/>
                     <field name="profesor_id"/>
                     <field name="matricula"/>
+                    <field name="examen_ids" widget="many2many_tags"/>
                 </tree>
             </field>
         </record>
@@ -62,6 +67,7 @@
                     <field name="precio"/>
                     <field name="moneda_id"/>
                     <field name="aprobado"/>
+                    <field name="autoescuela_ids" widget="many2many_tags"/>
                 </tree>
             </field>
         </record>
