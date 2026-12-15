@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="action_report_autoescuela_autoescuela" model="ir.actions.report">
+            <field name="name">Informe de Autoescuela</field>
+            <field name="model">autoescuela.autoescuela</field>
+            <field name="report_type">qweb-html</field>
+            <field name="report_name">autoescuela.report_autoescuela_autoescuela_document</field>
+            <field name="report_file">autoescuela.report_autoescuela_autoescuela_document</field>
+            <field name="binding_model_id" ref="model_autoescuela_autoescuela"/>
+            <field name="binding_type">report</field>
+        </record>
+
+        <template id="report_autoescuela_autoescuela_document">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="doc">
+                    <t t-call="web.external_layout">
+                        <div class="page">
+                            <p><strong>INSTALACIÓN Y CONFIGURACIÓN DE SISTEMAS…</strong></p>
+                            <p><strong>ENTORNO DE DESARROLLO Y PRIMER MÓDULO ODOO.</strong></p>
+                            <p>Profesor: Marta Cerezo</p>
+                            <p>NOMBRE: </p>
+                            <p>APELLIDOS: </p>
+                            <p>CURSO: 2º DAM</p>
+                            <p>FECHA: </p>
+                            <hr/>
+
+                            <h2>Autoescuela: <span t-field="doc.name"/></h2>
+                            <p><strong>Domicilio:</strong> <span t-field="doc.domicilio"/></p>
+                            <p><strong>Localidad:</strong> <span t-field="doc.localidad"/></p>
+                            <p><strong>Provincia:</strong> <span t-field="doc.provincia"/></p>
+                            <p><strong>Contacto:</strong> <span t-field="doc.contacto"/></p>
+
+                            <h3>Profesores asignados</h3>
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr>
+                                        <th>Nombre</th>
+                                        <th>DNI</th>
+                                        <th>Matrícula coche</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="doc.profesor_ids" t-as="prof">
+                                        <td><span t-field="prof.name"/></td>
+                                        <td><span t-field="prof.dni"/></td>
+                                        <td><span t-field="prof.matricula"/></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <h3>Alumnos matriculados</h3>
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr>
+                                        <th>Nombre</th>
+                                        <th>DNI</th>
+                                        <th>Matrícula</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="doc.alumno_ids" t-as="alum">
+                                        <td><span t-field="alum.name"/></td>
+                                        <td><span t-field="alum.dni"/></td>
+                                        <td><span t-field="alum.matricula"/></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </t>
+                </t>
+            </t>
+        </template>
+    </data>
+</odoo>

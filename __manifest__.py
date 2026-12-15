@@ -26,6 +26,12 @@ Gestión de toda la autoescuela, profesores, alumnos y exámenes
         'views/views.xml',
         'views/templates.xml',
         'views/autoescuela_menus.xml',
+        'data/autoescuela_sequence.xml',
+        'reports/autoescuela_alumno_report.xml',
+        'reports/autoescuela_autoescuela_report.xml',
+        'reports/autoescuela_profesor_report.xml',
+        'reports/autoescuela_examen_report.xml',
+        
     ],
     # only loaded in demonstration mode
     'demo': [

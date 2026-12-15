@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data noupdate="1">
+        <!-- Id: The ID represents the unique identifier for each record, and that record will be store in the 'ir.sequence' table.
+        Name: The designation for the record to be generated within the specified model.
+        Code: The code associated with the sequence for the record.
+        Prefix: It is a character field providing the sequence prefix for the record.
+        Suffix: It is a character field providing the sequence suffix for the record.
+        Padding: It represents the size of the sequence, and we have the flexibility to determine its size.
+        Number_next: The sequence is incremented by this number.
+        Number_increment: The number is starting from that number.
+        After installation of the module, We can see a new record in 'ir.sequence' model is created -->
+        <record id="ir_sequence_autoescuela_examen" model="ir.sequence">
+            <field name="name">Serial Numbers</field>
+            <field name="code">autoescuela.examen</field>
+            <field name="prefix">SGE</field>
+            <field name="padding">5</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="False"/>
+        </record>
+    </data>
+</odoo>

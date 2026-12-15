@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_autoescuela_alumno" model="ir.actions.report">
+        <field name="name">Informe de alumno</field>
+        <field name="model">autoescuela.alumno</field>
+        <field name="report_type">qweb-html</field>
+        <field name="report_name">autoescuela.report_alumno</field>
+        <field name="report_file">autoescuela.report_alumno</field>
+        <field name="binding_model_id" ref="model_autoescuela_alumno"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_alumno">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="autoescuela.report_alumno_document" t-lang="o.env.context.get('lang')"/>
+            </t>
+        </t>
+    </template>
+
+    <template id="report_alumno_document">
+        <t t-call="web.external_layout">
+            <div class="page">
+                <h2><span t-field="o.name"/></h2>
+                <p><strong>DNI:</strong> <span t-field="o.dni"/></p>
+                <p><strong>Domicilio:</strong> <span t-field="o.domicilio"/></p>
+                <p><strong>Matrícula:</strong> <span t-field="o.matricula"/></p>
+                <p><strong>Autoescuela:</strong> <span t-field="o.autoescuela_id.name"/></p>
+                <p><strong>Profesor:</strong> <span t-field="o.profesor_id.name"/></p>
+
+                <h3>Exámenes</h3>
+                <table class="table table-sm o_main_table">
+                    <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th>Fecha</th>
+                            <th>Precio</th>
+                            <th>Moneda</th>
+                            <th>Clases</th>
+                            <th>Carnet</th>
+                            <th>Aprobado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-foreach="o.examen_ids" t-as="ex">
+                            <tr>
+                                <td><span t-field="ex.name"/></td>
+                                <td><span t-field="ex.fecha"/></td>
+                                <td><span t-field="ex.precio"/></td>
+                                <td><span t-field="ex.moneda_id.name"/></td>
+                                <td><span t-field="ex.clases"/></td>
+                                <td><span t-field="ex.carnet"/></td>
+                                <td><t t-esc="'Sí' if ex.aprobado else 'No'"/></td>
+                            </tr>
+                        </t>
+                    </tbody>
+                </table>
+            </div>
+        </t>
+    </template>
+</odoo>

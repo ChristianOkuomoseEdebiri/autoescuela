@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="action_report_autoescuela_profesor" model="ir.actions.report">
+            <field name="name">Informe de Profesor</field>
+            <field name="model">autoescuela.profesor</field>
+            <field name="report_type">qweb-html</field>
+            <field name="report_name">autoescuela.report_autoescuela_profesor_document</field>
+            <field name="report_file">autoescuela.report_autoescuela_profesor_document</field>
+            <field name="binding_model_id" ref="model_autoescuela_profesor"/>
+            <field name="binding_type">report</field>
+        </record>
+
+        <template id="report_autoescuela_profesor_document">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="doc">
+                    <t t-call="web.external_layout">
+                        <div class="page">
+                            <p><strong>INSTALACIÓN Y CONFIGURACIÓN DE SISTEMAS…</strong></p>
+                            <p><strong>ENTORNO DE DESARROLLO Y PRIMER MÓDULO ODOO.</strong></p>
+                            <p>Profesor: Marta Cerezo</p>
+                            <p>NOMBRE: </p>
+                            <p>APELLIDOS: </p>
+                            <p>CURSO: 2º DAM</p>
+                            <p>FECHA: </p>
+                            <hr/>
+
+                            <h2>Profesor: <span t-field="doc.name"/></h2>
+                            <p><strong>DNI:</strong> <span t-field="doc.dni"/></p>
+                            <p><strong>Autoescuela asignada:</strong> <span t-field="doc.autoescuela_id.name"/></p>
+                            <p><strong>Coche:</strong> <span t-field="doc.coche"/></p>
+                            <p><strong>Matrícula:</strong> <span t-field="doc.matricula"/></p>
+                            <p><strong>Fecha de incorporación:</strong> <span t-field="doc.incorporacion"/></p>
+                            <p><strong>Antigüedad:</strong> <span t-field="doc.antiguedad"/></p>
+
+                            <h3>Alumnos asignados</h3>
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr>
+                                        <th>Nombre</th>
+                                        <th>DNI</th>
+                                        <th>Matrícula</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="doc.alumno_ids" t-as="alum">
+                                        <td><span t-field="alum.name"/></td>
+                                        <td><span t-field="alum.dni"/></td>
+                                        <td><span t-field="alum.matricula"/></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </t>
+                </t>
+            </t>
+        </template>
+    </data>
+</odoo>

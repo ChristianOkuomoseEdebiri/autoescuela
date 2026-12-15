@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="action_report_autoescuela_examen" model="ir.actions.report">
+            <field name="name">Informe de Examen</field>
+            <field name="model">autoescuela.examen</field>
+            <field name="report_type">qweb-html</field>
+            <field name="report_name">autoescuela.report_autoescuela_examen_document</field>
+            <field name="report_file">autoescuela.report_autoescuela_examen_document</field>
+            <field name="binding_model_id" ref="model_autoescuela_examen"/>
+            <field name="binding_type">report</field>
+        </record>
+
+        <template id="report_autoescuela_examen_document">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="doc">
+                    <t t-call="web.external_layout">
+                        <div class="page">
+                            <p><strong>INSTALACIÓN Y CONFIGURACIÓN DE SISTEMAS…</strong></p>
+                            <p><strong>ENTORNO DE DESARROLLO Y PRIMER MÓDULO ODOO.</strong></p>
+                            <p>Profesor: Marta Cerezo</p>
+                            <p>NOMBRE: </p>
+                            <p>APELLIDOS: </p>
+                            <p>CURSO: 2º DAM</p>
+                            <p>FECHA: </p>
+                            <hr/>
+
+                            <h2>Examen: <span t-field="doc.name"/></h2>
+                            <p><strong>Alumno:</strong> <span t-field="doc.alumno_id.name"/></p>
+                            <p><strong>Fecha del examen:</strong> <span t-field="doc.fecha"/></p>
+                            <p><strong>Tipo de carnet:</strong> <span t-field="doc.carnet"/></p>
+                            <p><strong>Número de clases:</strong> <span t-field="doc.clases"/></p>
+                            <p>
+                                <strong>Precio:</strong>
+                                <t t-if="doc.moneda_id">
+                                    <span t-field="doc.precio"/>
+                                </t>
+                                <t t-else="">
+                                    <span t-esc="doc.precio"/>
+                                </t>
+                            </p>
+                            <p><strong>Aprobado:</strong> <span t-field="doc.aprobado"/></p>
+                        </div>
+                    </t>
+                </t>
+            </t>
+        </template>
+    </data>
+</odoo>
