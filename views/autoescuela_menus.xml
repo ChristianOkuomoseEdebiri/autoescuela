@@ -21,7 +21,7 @@
         </record>
 
         <record id="action_autoescuela_examen" model="ir.actions.act_window">
-            <field name="name">Exámenes por Alumno</field>
+            <field name="name">Examenes por Alumno</field>
             <field name="res_model">autoescuela.examen</field>
             <field name="view_mode">tree,form</field>
         </record>
